@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matcha Business Calculator Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Preahvihear&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-flex">
+            <h1 class="logo-text">chiro</h1>
+            <button class="lang-toggle" onclick="toggleLanguage()">
+                <i data-lucide="globe"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home/Dashboard -->
+        <section id="home" class="home-section active">
+            <div class="calculator-grid">
+                <div class="calculator-card" onclick="showCalculator('recipe-scaling')">
+                    <div class="card-icon">
+                        <i data-lucide="scaling"></i>
+                    </div>
+                    <h3>Recipe Scaling</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('cost-per-drink')">
+                    <div class="card-icon">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <h3>Cost Per Drink</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('pricing-profit')">
+                    <div class="card-icon">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <h3>Pricing & Profit</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('inventory')">
+                    <div class="card-icon">
+                        <i data-lucide="package"></i>
+                    </div>
+                    <h3>Inventory</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('batch-prep')">
+                    <div class="card-icon">
+                        <i data-lucide="cup-soda"></i>
+                    </div>
+                    <h3>Batch Prep</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('waste-loss')">
+                    <div class="card-icon">
+                        <i data-lucide="trash-2"></i>
+                    </div>
+                    <h3>Waste & Loss</h3>
+                </div>
+
+                <div class="calculator-card" onclick="showCalculator('revenue')">
+                    <div class="card-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <h3>Revenue</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator 1: Recipe Scaling -->
+        <section id="recipe-scaling" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Recipe Scaling Calculator</h2>
+            <p class="description">Scale your matcha recipes for different batch sizes</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Base Matcha Amount (grams)</label>
+                    <input type="number" id="base-matcha" placeholder="e.g., 100">
+                </div>
+                <div class="input-group">
+                    <label>Drinks from Base Recipe</label>
+                    <input type="number" id="base-drinks" placeholder="e.g., 50">
+                </div>
+                <div class="input-group">
+                    <label>Target Number of Drinks</label>
+                    <input type="number" id="target-drinks" placeholder="e.g., 120">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateRecipeScaling()">Calculate</button>
+
+            <div id="recipe-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 2: Cost Per Drink -->
+        <section id="cost-per-drink" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Cost Per Drink Calculator</h2>
+            <p class="description">Calculate exact cost breakdown for each drink</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Matcha Powder Cost per Drink ($)</label>
+                    <input type="number" step="0.01" id="matcha-cost" placeholder="e.g., 0.75">
+                </div>
+                <div class="input-group">
+                    <label>Milk Cost per Drink ($)</label>
+                    <input type="number" step="0.01" id="milk-cost" placeholder="e.g., 0.40">
+                </div>
+                <div class="input-group">
+                    <label>Sweetener Cost per Drink ($)</label>
+                    <input type="number" step="0.01" id="sweetener-cost" placeholder="e.g., 0.15">
+                </div>
+                <div class="input-group">
+                    <label>Cup & Lid Cost ($)</label>
+                    <input type="number" step="0.01" id="cup-cost" placeholder="e.g., 0.25">
+                </div>
+                <div class="input-group">
+                    <label>Straw & Extras ($)</label>
+                    <input type="number" step="0.01" id="extras-cost" placeholder="e.g., 0.10">
+                </div>
+                <div class="input-group">
+                    <label>Other Ingredients ($)</label>
+                    <input type="number" step="0.01" id="other-cost" placeholder="e.g., 0.20">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateCostPerDrink()">Calculate Total Cost</button>
+
+            <div id="cost-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 3: Pricing & Profit Margin -->
+        <section id="pricing-profit" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Pricing & Profit Margin Calculator</h2>
+            <p class="description">Set prices and calculate your profit margins</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Cost Per Drink ($)</label>
+                    <input type="number" step="0.01" id="pp-cost" placeholder="e.g., 1.85">
+                </div>
+                <div class="input-group">
+                    <label>Selling Price ($)</label>
+                    <input type="number" step="0.01" id="pp-price" placeholder="e.g., 6.00">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculatePricingProfit()">Calculate Profit</button>
+
+            <div id="pricing-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 4: Custom Order Pricing -->
+        <section id="custom-order" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Custom Order Pricing Calculator</h2>
+            <p class="description">Calculate prices with add-ons and customizations</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Base Price ($)</label>
+                    <input type="number" step="0.01" id="co-base" placeholder="e.g., 5.00">
+                </div>
+                <div class="input-group">
+                    <label>Size Multiplier</label>
+                    <select id="co-size">
+                        <option value="0.8">Small (-20%)</option>
+                        <option value="1" selected>Medium (Base)</option>
+                        <option value="1.3">Large (+30%)</option>
+                        <option value="1.6">Extra Large (+60%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3>Add-ons</h3>
+            <div class="addon-grid">
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="1.00">
+                    <span>Boba (+$1.00)</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="0.75">
+                    <span>Oat Milk (+$0.75)</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="0.50">
+                    <span>Almond Milk (+$0.50)</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="0.50">
+                    <span>Extra Shot (+$0.50)</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="0.75">
+                    <span>Whipped Cream (+$0.75)</span>
+                </label>
+                <label class="addon-item">
+                    <input type="checkbox" class="addon-check" data-price="0.30">
+                    <span>Vanilla (+$0.30)</span>
+                </label>
+            </div>
+
+            <button class="calc-btn" onclick="calculateCustomOrder()">Calculate Order Total</button>
+
+            <div id="custom-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 5: Inventory Management -->
+        <section id="inventory" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Inventory Management Calculator</h2>
+            <p class="description">Track stock levels and reorder timing</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Ingredient Name</label>
+                    <input type="text" id="inv-name" placeholder="e.g., Matcha Powder">
+                </div>
+                <div class="input-group">
+                    <label>Current Stock (grams or units)</label>
+                    <input type="number" id="inv-current" placeholder="e.g., 500">
+                </div>
+                <div class="input-group">
+                    <label>Daily Usage Rate (grams or units)</label>
+                    <input type="number" id="inv-usage" placeholder="e.g., 50">
+                </div>
+                <div class="input-group">
+                    <label>Reorder Lead Time (days)</label>
+                    <input type="number" id="inv-leadtime" placeholder="e.g., 3">
+                </div>
+                <div class="input-group">
+                    <label>Safety Buffer (days)</label>
+                    <input type="number" id="inv-buffer" placeholder="e.g., 2">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateInventory()">Calculate Reorder Point</button>
+
+            <div id="inventory-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 6: Break-Even -->
+        <section id="break-even" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Break-Even Calculator</h2>
+            <p class="description">Calculate how many drinks to sell to break even</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Monthly Rent ($)</label>
+                    <input type="number" step="0.01" id="be-rent" placeholder="e.g., 2000">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Utilities ($)</label>
+                    <input type="number" step="0.01" id="be-utilities" placeholder="e.g., 300">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Labor ($)</label>
+                    <input type="number" step="0.01" id="be-labor" placeholder="e.g., 3500">
+                </div>
+                <div class="input-group">
+                    <label>Other Monthly Fixed Costs ($)</label>
+                    <input type="number" step="0.01" id="be-other" placeholder="e.g., 500">
+                </div>
+                <div class="input-group">
+                    <label>Price Per Drink ($)</label>
+                    <input type="number" step="0.01" id="be-price" placeholder="e.g., 6.00">
+                </div>
+                <div class="input-group">
+                    <label>Cost Per Drink ($)</label>
+                    <input type="number" step="0.01" id="be-cost" placeholder="e.g., 1.85">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateBreakEven()">Calculate Break-Even</button>
+
+            <div id="breakeven-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 7: Daily Batch Prep -->
+        <section id="batch-prep" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Daily Batch Prep Calculator</h2>
+            <p class="description">Calculate how much to prepare for the day</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Expected Customers Today</label>
+                    <input type="number" id="bp-customers" placeholder="e.g., 80">
+                </div>
+                <div class="input-group">
+                    <label>Avg Drinks Per Customer</label>
+                    <input type="number" step="0.1" id="bp-avg-drinks" placeholder="e.g., 1.2">
+                </div>
+                <div class="input-group">
+                    <label>Matcha per Drink (grams)</label>
+                    <input type="number" step="0.1" id="bp-matcha-per" placeholder="e.g., 2.5">
+                </div>
+                <div class="input-group">
+                    <label>Milk per Drink (ml)</label>
+                    <input type="number" id="bp-milk-per" placeholder="e.g., 200">
+                </div>
+                <div class="input-group">
+                    <label>Safety Buffer (%)</label>
+                    <input type="number" id="bp-buffer" placeholder="e.g., 15" value="15">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateBatchPrep()">Calculate Prep Amounts</button>
+
+            <div id="batch-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 8: Waste & Loss -->
+        <section id="waste-loss" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Waste & Loss Calculator</h2>
+            <p class="description">Track and calculate waste costs</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Unsold Drinks (count)</label>
+                    <input type="number" id="wl-unsold" placeholder="e.g., 5">
+                </div>
+                <div class="input-group">
+                    <label>Cost Per Drink ($)</label>
+                    <input type="number" step="0.01" id="wl-cost" placeholder="e.g., 1.85">
+                </div>
+                <div class="input-group">
+                    <label>Expired Matcha (grams)</label>
+                    <input type="number" id="wl-matcha" placeholder="e.g., 50">
+                </div>
+                <div class="input-group">
+                    <label>Matcha Cost per Gram ($)</label>
+                    <input type="number" step="0.01" id="wl-matcha-cost" placeholder="e.g., 0.30">
+                </div>
+                <div class="input-group">
+                    <label>Other Waste Value ($)</label>
+                    <input type="number" step="0.01" id="wl-other" placeholder="e.g., 10.00">
+                </div>
+                <div class="input-group">
+                    <label>Time Period</label>
+                    <select id="wl-period">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly" selected>Monthly</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateWasteLoss()">Calculate Waste Cost</button>
+
+            <div id="waste-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 9: Revenue Projection -->
+        <section id="revenue" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Revenue Projection Calculator</h2>
+            <p class="description">Forecast your business revenue</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Average Drinks Per Day</label>
+                    <input type="number" id="rev-daily-drinks" placeholder="e.g., 100">
+                </div>
+                <div class="input-group">
+                    <label>Average Price Per Drink ($)</label>
+                    <input type="number" step="0.01" id="rev-price" placeholder="e.g., 6.50">
+                </div>
+                <div class="input-group">
+                    <label>Operating Days Per Week</label>
+                    <input type="number" id="rev-days" placeholder="e.g., 6" value="6">
+                </div>
+                <div class="input-group">
+                    <label>Expected Growth Rate (%/month)</label>
+                    <input type="number" step="0.1" id="rev-growth" placeholder="e.g., 5" value="0">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateRevenue()">Calculate Projections</button>
+
+            <div id="revenue-result" class="result-box"></div>
+        </section>
+
+        <!-- Calculator 10: Matcha Freshness Tracker -->
+        <section id="freshness" class="calculator-section">
+            <button class="back-btn" onclick="showHome()">← Back to Calculators</button>
+            <h2>Matcha Freshness Tracker</h2>
+            <p class="description">Track matcha quality and shelf life</p>
+
+            <div class="calc-grid">
+                <div class="input-group">
+                    <label>Matcha Type</label>
+                    <select id="fresh-type">
+                        <option value="ceremonial">Ceremonial Grade (30 days optimal)</option>
+                        <option value="premium">Premium Grade (45 days optimal)</option>
+                        <option value="culinary">Culinary Grade (60 days optimal)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Date Opened</label>
+                    <input type="date" id="fresh-date">
+                </div>
+                <div class="input-group">
+                    <label>Original Amount (grams)</label>
+                    <input type="number" id="fresh-amount" placeholder="e.g., 100">
+                </div>
+                <div class="input-group">
+                    <label>Remaining Amount (grams)</label>
+                    <input type="number" id="fresh-remaining" placeholder="e.g., 65">
+                </div>
+            </div>
+
+            <button class="calc-btn" onclick="calculateFreshness()">Check Freshness Status</button>
+
+            <div id="freshness-result" class="result-box"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
